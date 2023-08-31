@@ -47,6 +47,12 @@ for file in /home/jwaller/*; do
 done
 ```
 
+If you have millions of ids to migrate it might be worthwhile to use `nohup`. 
+
+```shell
+nohup sh -c 'for file in /home/jwaller/*; do filename=$(basename "$file"); ./pipelines-gbif-id-migrator -f $filename -t $filename -p /home/jwaller/$filename; done' &
+```
+
 At this point I think it is helpful to close all the issues associated with the migrated ids. Example below using the `gh` command line tool. 
 
 ```shell 
