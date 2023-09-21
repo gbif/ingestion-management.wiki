@@ -1,3 +1,60 @@
+If you have gotten an email from us about your the `occurrenceIds` changing, this document will explain what to do. 
+
+### Background
+
+
+### common id changes 
+
+Here are some examples of some common id changes that we have encountered. Changed part in **bold**. 
+new ids:  
+BRA:UFPR:UPCB:0000037306
+BRA:UFPR:UPCB:0000000503
+BRA:UFPR:UPCB:0000038486
+BRA:UFPR:UPCB:0000072051
+BRA:UFPR:UPCB:0000041997
+BRA:UFPR:UPCB:0000049266
+BRA:UFPR:UPCB:0000007200
+BRA:UFPR:UPCB:0000040332
+BRA:UFPR:UPCB:0000070904
+BRA:UFPR:UPCB:0000050624
+current ids: 
+
+id sample:  
+BRA:UFPR:UPCB:99968
+BRA:UFPR:UPCB:105146
+BRA:UFPR:UPCB:105141
+BRA:UFPR:UPCB:104248
+BRA:UFPR:UPCB:100675
+BRA:UFPR:UPCB:102703
+BRA:UFPR:UPCB:100693
+BRA:UFPR:UPCB:104540
+BRA:UFPR:UPCB:105623
+BRA:UFPR:UPCB:104313
+
+
+### id update file structure 
+
+The file we need to update should look like this
+
+| Syntax      | Description |
+| ----------- | ----------- |
+| Header      | Title       |
+| Paragraph   | Text        |
+
+Can be nice to name the file with the uuid
+
+### identifying occurrences
+
+GBIF [occurrence IDs](https://www.gbif.org/developer/occurrence#p_occurrenceId) (gbifIDs) are not designed as persistent identifiers—in fact, they are simply the numeric string used to form the URL of any individual occurrence, for example [2284341217](https://www.gbif.org/occurrence/2284341217)). However, these identifers often provide a convenient, best-available means of creating consistent, unambiguous references to these individual records.
+
+
+### Path from occurrenceId to gbifId
+
+
+
+`occurrenceId` and `gbifId`
+
+
 Refinements to GBIF's data ingestion processes will enable data managers and publishers to make better, more informed choices when updates to their data alter the unique identifiers assigned to each occurrence record in GBIF.org.
 
 GBIF [occurrence IDs](https://www.gbif.org/developer/occurrence#p_occurrenceId) (gbifIDs) are not designed as persistent identifiers—in fact, they are simply the numeric string used to form the URL of any individual occurrence, for example [2284341217](https://www.gbif.org/occurrence/2284341217)). However, these identifers often provide a convenient, best-available means of creating consistent, unambiguous references to these individual records.
