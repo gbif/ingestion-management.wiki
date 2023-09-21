@@ -1,3 +1,6 @@
+
+https://www.gbif.org/news/2M3n65fHOhvq4ek5oVOskc/new-processing-routine-improves-stability-of-gbif-occurrence-ids
+
 As you might already know, when an occurrence record has a new occurrenceID for a given dataset, our system considers it to be a new occurrence.
 
 
