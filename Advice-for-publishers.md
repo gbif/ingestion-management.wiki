@@ -22,11 +22,11 @@ Examples of legitimate `occurrenceId` changes :
 * The occurrences have changed.
 * The dataset creates artificial occurrences through aggregation. 
 
-If your id changed for a reason not listed above, then `gbifId` should not be changed. In these cases, the old and new id relationship should probably be preserved. This can be done by providing GBIF with the relationship between the old and new ids. 
+If your id changed for a reason not listed above, then `gbifId` should not be changed. In these cases, the old and new id relationship should probably be preserved. This can be done by providing GBIF with the relationship between the old `occurrenceId` and new `occurrenceId`. 
 
-If you send `helpdesk@gbif.org` the relationship between the old and new ids, we can remap the `gbifId` to your new `occurrenceId`. 
+If you send `helpdesk@gbif.org` the relationship between the old and new ids, we can re-map the current `gbifId` to your new `occurrenceId`. 
 
-The file should be a csv with no header giving the `old,new` relationship. 
+The file should be a comma delimited file with no header giving the `old,new` relationship. 
 
 ```
 old_id_1,new_id_1
@@ -40,11 +40,7 @@ old_id_7,new_id_7
 
 The mappings of `old` -> `new` don't have to be in any particular order. It is also nice if you can name the file with the GBIF datasetKey uuid, but it's not necessary. 
 
-### Good ids vs bad ids
+### Creating stable occurrenceIds
 
-If you are already changing your `occurrenceId`, it might be time think about creating an `occurrenceId`. 
-
-### What if I don't have an `occurrenceId` in my dataset? 
-
-If the occurrenceId 
+If you are already changing your `occurrenceId`, it might be time to think about creating an more stable `occurrenceId`. A good choice, but not the only one, is to use a [uuid](https://en.wikipedia.org/wiki/Universally_unique_identifier). Generally, avoiding encoding information into your `occurrenceId`, like institution code or collection information, is going to make them more stable. 
 
