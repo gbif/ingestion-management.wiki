@@ -2,46 +2,37 @@ If you have gotten an email from us about your the `occurrenceIds` changing, thi
 
 ### Background
 
+The `occurrenceId` published in a dataset allows GBIF to determine whether an occurrence record is **new** to GBIF. If it is new to GBIF, it needs a new `gbifId`. Sometimes publishers will encode information about the occurrence record, such as the collection or institution code, into their `occurrenceId`, so that when the collection or institiution changes, the `occurrenceId` will change, but the underlying occurrence record remains the same. 
 
-### common id changes 
+These simple insertion and deletion events, lead GBIF to change the `gbifId`s unnecessarily. 
 
-Here are some examples of some common id changes that we have encountered. Changed part in **bold**. 
-new ids:  
-BRA:UFPR:UPCB:0000037306
-BRA:UFPR:UPCB:0000000503
-BRA:UFPR:UPCB:0000038486
-BRA:UFPR:UPCB:0000072051
-BRA:UFPR:UPCB:0000041997
-BRA:UFPR:UPCB:0000049266
-BRA:UFPR:UPCB:0000007200
-BRA:UFPR:UPCB:0000040332
-BRA:UFPR:UPCB:0000070904
-BRA:UFPR:UPCB:0000050624
-current ids: 
+| old occurrenceId              | new  occurrenceId                          |
+| ------------------------------| ------------------------------------------ |
+| BRA:UFPR:UPCB:37306           | BRA:UFPR:UPCB:**00000**37306               |
+| ESPOCH:ESPOCH**ME**:000190 		  | ESPOCH:ESPOCH:000190                   |
+| urn:catalog:CM:**VertPaleo**:090430 |  urn:catalog:CM:**VP**:090430 |
+| **urn:catalog:ITESM:ITESM:81-17**e5f0759bdcb967a24adcd38a1808296c | e5f0759bdcb967a24adcd38a1808296c |
 
-id sample:  
-BRA:UFPR:UPCB:99968
-BRA:UFPR:UPCB:105146
-BRA:UFPR:UPCB:105141
-BRA:UFPR:UPCB:104248
-BRA:UFPR:UPCB:100675
-BRA:UFPR:UPCB:102703
-BRA:UFPR:UPCB:100693
-BRA:UFPR:UPCB:104540
-BRA:UFPR:UPCB:105623
-BRA:UFPR:UPCB:104313
 
+
+However, these identifers often provide a convenient, best-available means of creating consistent, unambiguous references to these individual records.
+
+
+`occurrenceId`
+
+
+`occurrenceId` and `gbifId`
+
+### triplet code 
 
 ### id update file structure 
 
 The file we need to update should look like this
 
-| Syntax      | Description |
-| ----------- | ----------- |
-| Header      | Title       |
-| Paragraph   | Text        |
 
-Can be nice to name the file with the uuid
+Can be nice to name the file with the uuid of the dataset
+
+
 
 ### identifying occurrences
 
