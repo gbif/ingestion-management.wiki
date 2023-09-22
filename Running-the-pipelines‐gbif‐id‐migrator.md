@@ -4,9 +4,7 @@ Here is the general way to run `pipelines-gbif-id-migrator` after a publisher ha
 
 You need to be in a open a terminal that has `ssh` and `scp` installed. These should be available on Mac or Windows WSL. Also you can use PowerShell on Windows. 
 
-The publisher should have supplied you with a file migration text file. 
-
-The file should be a simple text file comma delimited file with no header giving the `old,new` relationship. 
+The publisher should have supplied you with a file migration text file. The file should be a simple text file comma delimited file with no header giving the `old,new` relationship. I am calling this file **old_new_ids.csv**, but you can name the file whatever you want. 
 
 **old_new_ids.csv**
 ```
@@ -27,27 +25,35 @@ Replace **jwaller** with your username. You will need, of course, GBIF admin acc
 scp -r old_new_ids.csv jwaller@prodcrawler1-vh.gbif.org:/home/jwaller/
 ```
 
-Next log into prodcrawler1-vh.gbif.org. Replace **jwaller** with your username. 
+Next log into `prodcrawler1-vh.gbif.org`. Replace **jwaller** with your username. 
 
 ```shell
 ssh jwaller@prodcrawler1-vh.gbif.org
 ```
 If you are logged on your prompt should say this `prodcrawler1-vh ~ $`
 
-Once logged onto to `prodcrawler1-vh.gbif.org` switch to the directory where the migrator script is located. 
+Once logged onto to `prodcrawler1-vh.gbif.org` switch to user `crap` and navigate to the `util` directory where the migrator script is located. 
 
 ```shell 
 sudo -u crap -i
 cd util
 ```
 
-Finally, run the script `pipelines‐gbif‐id‐migrator` script. 
+Next, run the `pipelines‐gbif‐id‐migrator` script. 
 
-Replace this dummy uuid **c340b172-9584-4bc5-988c-cff78ad77e53**, with uuid of the dataset you are remapping id for. 
+Replace this dummy uuid **c340b172-9584-4bc5-988c-cff78ad77e53**, with uuid of the dataset you are remapping ids for. 
 
 ```shell 
 ./pipelines-gbif-id-migrator -f c340b172-9584-4bc5-988c-cff78ad77e53 -t c340b172-9584-4bc5-988c-cff78ad77e53 -p /home/jwaller/old_new_ids.csv
 ``` 
+
+Next, you should can recrawl the dataset. Replace the dummy uuid **c340b172-9584-4bc5-988c-cff78ad77e53**.
+
+```shell
+./recrawl --clean-archive --clean-zk --recrawl c340b172-9584-4bc5-988c-cff78ad77e53
+```
+
+If everything worked, then there shouldn't be new ingestion management GitHub issues appearing after the recrawl.
 
 To `exit` from the user `crap` and `prodcrawler1-vh.gbif.org`, run it twice. 
 
@@ -55,3 +61,5 @@ To `exit` from the user `crap` and `prodcrawler1-vh.gbif.org`, run it twice.
 exit 
 exit
 ```
+
+If it worked, you can close the issue with the label `occurrenceID migrated`. You might also want to email the publishers, telling them the migration was successful. 
