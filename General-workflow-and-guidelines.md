@@ -2,8 +2,6 @@ This article will explain how to handle basic `occurrenceId` ingestion managemen
 
 ## Decision tree for new occurrenceId issues  
 
-Checklist for deciding whether to email publisher: 
-
 **Do the ids have obvious substitutions or deletions?** 
 
 | **old** occurrenceId              | **new**  occurrenceId                          |
@@ -38,16 +36,24 @@ If there are many datasets, try to send only one email for all of the datasets.
 
 ## After the publishers responds
 
-If the publisher, wants to fix the problem, you can send them the article below, which explains what they should do. 
+If the publisher wants to fix the problem, you can send them the article below, which explains what they should do. 
 
 [Advice for publishers](https://github.com/gbif/ingestion-management/wiki/Advice-for-publishers)
 
+## Remapping ids 
+
+See the article 
+
 ## When should you give up and "allow failed identifiers"? 
 
-As a rule of thumb, if the publishers haven't responded to any messages in **2 months** 
+As a rule of thumb, if the publishers haven't responded to any messages in **2 months** you can **allow failed identifiers** and close the issue. 
+
+Also, add the tag `resumes ingestion with new occurrenceIDs`. 
+
+Keep in mind the "2 months limit" is a guideline, which you can choose to ignore if you extra information about the publisher (like maybe the dataset if very large so maybe it's worth contacting them again). 
 
 ## Closing the issue
 
-When either the publisher hasn't responded 
+When either the publisher hasn't responded or you have fixed the problem, it's time to close the issue. 
 
 
