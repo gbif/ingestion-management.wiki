@@ -42,5 +42,5 @@ The mappings of `old` -> `new` don't have to be in any particular order. It is a
 
 ### Creating stable occurrenceIds
 
-If you are already changing your `occurrenceId`, it might be time to think about creating an more stable `occurrenceId`. A good choice, but not the only one, is to use a [uuid](https://en.wikipedia.org/wiki/Universally_unique_identifier). Generally, avoiding encoding information into your `occurrenceId`, like institution code or collection information, is going to make them more stable. 
+If you are already changing your `occurrenceId`, it might be time to think about creating an more stable identifier. A good choice, but not the only one, is to use a [uuid](https://en.wikipedia.org/wiki/Universally_unique_identifier). Generally, avoiding encoding information into your `occurrenceId`, like institution code or collection information, is going to make them more stable because you won't have to change the `occurrenceId` if this information changes. 
 
