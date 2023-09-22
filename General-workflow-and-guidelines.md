@@ -2,6 +2,8 @@ This article will explain how to handle basic `occurrenceId` ingestion managemen
 
 ## Assessing new occurrenceId issues  
 
+Most issues can be assessed by asking a few basic questions below. 
+
 **Do the ids have obvious substitutions or deletions?** 
 
 | **old** occurrenceId              | **new**  occurrenceId                          |
