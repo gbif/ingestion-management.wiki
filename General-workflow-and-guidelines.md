@@ -36,5 +36,13 @@ You can use the GitHub tags `inst: uuid` and `pub : uuid` to see all other issue
 
 If yes, try to send only one email for all of the datasets. 
 
-## When to delete 
+## After the publishers responds
+
+ 
+
+## When should you give up and "allow failed identifiers"
+
+As a rule of thumb, if the publishers haven't responded to any messages in **2 months** 
+
+
 
