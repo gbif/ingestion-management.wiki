@@ -34,7 +34,7 @@ If yes, maybe still email the publisher to make sure they know the consequences.
 
 You can use the GitHub tags `inst: uuid` and `pub : uuid` to see all other issues open from the same source. 
 
-If yes, try to send only one email for all of the datasets. 
+If there are many datasets, try to send only one email for all of the datasets. 
 
 ## After the publishers responds
 
