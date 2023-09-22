@@ -69,5 +69,6 @@ When either the publisher hasn't responded or you have fixed the problem, it's t
 Please tag the issue with the appropriate label, depending how the issue was resolved. 
 
 See article : 
+
 [Labels-and-what-they-mean](https://github.com/gbif/ingestion-management/wiki/Labels-and-what-they-mean)
 
