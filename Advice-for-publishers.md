@@ -2,9 +2,9 @@ If you have gotten an email from us about **ingesting pausing** because of `occu
 
 ### Background
 
-The `occurrenceId` published in a dataset allows GBIF to determine whether an occurrence record is **new** to GBIF. If it is new to GBIF, it needs a new `gbifId`. Sometimes publishers will encode information about the occurrence record, such as the collection or institution code, into their `occurrenceId`, so that when the collection or institution changes, the `occurrenceId` will change, but the underlying occurrence record remains the same. 
+The `occurrenceId` published in a dataset allows GBIF to determine whether an occurrence record is **new** to GBIF. If it is new to GBIF, it needs a new `gbifId` (A big integer like 12039293). Sometimes publishers will encode information about the occurrence record, such as the collection or institution code, into their `occurrenceId`, so that when the collection or institution changes, the `occurrenceId` will change, but the underlying occurrence record remains the same. 
 
-These simple insertion and deletion events, lead GBIF to change the `gbifId` unnecessarily. Changes in **bold**.
+These simple insertion and deletion events, lead GBIF to change the `gbifId` unnecessarily. Real examples below with changes in **bold**.
 
 | **old** occurrenceId              | **new**  occurrenceId                          |
 | ------------------------------| ------------------------------------------ |
