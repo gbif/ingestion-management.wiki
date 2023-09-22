@@ -4,7 +4,7 @@ Here is the general way to run `pipelines-gbif-id-migrator` after a publisher ha
 
 Open a terminal that has `ssh` and `scp` installed. These should be available on **Mac** or **Windows WSL**. Also you can use **PowerShell** on Windows. 
 
-The publisher should have supplied you with a file migration text file. The file should be a simple text file comma delimited file with no header giving the `old,new` relationship. I am calling this file **old_new_ids.csv**, but you can name the file whatever you want. 
+The publisher should have supplied you with a id migration text file. The file should be a simple text file comma delimited file with no header giving the `old,new` relationship. I am calling this file **old_new_ids.csv**, but you can name the file whatever you want. 
 
 **old_new_ids.csv**
 ```
