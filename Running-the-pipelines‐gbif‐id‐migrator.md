@@ -41,10 +41,12 @@ sudo -u crap -i
 cd util
 ```
 
-Finally, run the script 
+Finally, run the script `pipelines‐gbif‐id‐migrator` script. 
+
+Replace this dummy uuid **c340b172-9584-4bc5-988c-cff78ad77e53**, with uuid of the dataset you are remapping id for. 
 
 ```shell 
-./pipelines-gbif-id-migrator -f  -t $filename -p /home/jwaller/old_new_ids.csv
+./pipelines-gbif-id-migrator -f c340b172-9584-4bc5-988c-cff78ad77e53 -t c340b172-9584-4bc5-988c-cff78ad77e53 -p /home/jwaller/old_new_ids.csv
 ``` 
 
 To `exit` from the user `crap` and `prodcrawler1-vh.gbif.org`, run it twice. 
