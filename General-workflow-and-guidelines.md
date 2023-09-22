@@ -38,9 +38,11 @@ If there are many datasets, try to send only one email for all of the datasets.
 
 ## After the publishers responds
 
- 
+If the publisher, wants to fix the problem, you can send them the article below, which explains what they should do. 
 
-## When should you give up and "allow failed identifiers"
+[Advice for publishers](https://github.com/gbif/ingestion-management/wiki/Advice-for-publishers)
+
+## When should you give up and "allow failed identifiers"? 
 
 As a rule of thumb, if the publishers haven't responded to any messages in **2 months** 
 
