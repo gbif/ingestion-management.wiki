@@ -1,6 +1,6 @@
 This article will explain how to handle basic `occurrenceId` ingestion management issues. 
 
-## Decision tree for new occurrenceId issues  
+## Assessing new occurrenceId issues  
 
 **Do the ids have obvious substitutions or deletions?** 
 
@@ -28,7 +28,7 @@ Next, you should turn off occurrence id checks for that dataset.
 
 If yes, maybe still email the publisher to make sure they know the consequences. 
 
-**Are there more than one dataset form the same ipt or publisher?** 
+**Are there more than one dataset for the same ipt or publisher?** 
 
 You can use the GitHub tags `inst: uuid` and `pub : uuid` to see all other issues open from the same source. 
 
@@ -42,7 +42,9 @@ If the publisher wants to fix the problem, you can send them the article below, 
 
 ## Remapping ids 
 
-See the article 
+See article : 
+
+[Running the pipelines-gbif-id-migrator](https://github.com/gbif/ingestion-management/wiki/Running-the-pipelines%E2%80%90gbif%E2%80%90id%E2%80%90migrator)
 
 ## When should you give up and "allow failed identifiers"? 
 
@@ -56,4 +58,8 @@ Keep in mind the "2 months limit" is a guideline, which you can choose to ignore
 
 When either the publisher hasn't responded or you have fixed the problem, it's time to close the issue. 
 
+Please tag the issue with the appropriate label, depending how the issue was resolved. 
+
+See article : 
+[Labels-and-what-they-mean](https://github.com/gbif/ingestion-management/wiki/Labels-and-what-they-mean)
 
