@@ -4,7 +4,7 @@ This article will explain how to handle basic `occurrenceId` ingestion managemen
 
 Checklist for deciding whether to email publisher: 
 
-### Do the `occurrenceId` have obvious substitutions or deletions? 
+### Do the ids have obvious substitutions or deletions? 
 
 | **old** occurrenceId              | **new**  occurrenceId                          |
 | ------------------------------| ------------------------------------------ |
@@ -16,7 +16,7 @@ Checklist for deciding whether to email publisher:
 
 If yes, email the publisher.
 
-### Does the dataset description mention being aggregated or reduced resolution from sampling?  
+#### Does the dataset description mention being aggregated or reduced resolution from sampling?  
 
 If yes, it usually isn't necessary to email the publisher. 
 
@@ -26,12 +26,15 @@ Next, you should turn off occurrence id checks for that dataset.
 
 [Instructions Here](https://github.com/gbif/ingestion-management/wiki/Turning-off-id-checks-for-a-dataset)
 
-### Does the ipt page mentions good reason for id update? 
+#### Does the ipt page mentions good reason for id update? 
 
 If yes, maybe still email the publisher to make sure they know the consequences. 
 
-### Are there more than one dataset form the same ipt or publisher? 
+#### Are there more than one dataset form the same ipt or publisher? 
 
-You can use the GitHub tags 
+You can use the GitHub tags `inst: uuid` and `pub : uuid` to see all other issues open from the same source. 
 
-Finally, Check if more from same ipt installation (if many open issues), and send only one email for all of the datasets.  
+If yes, try to send only one email for all of the datasets. 
+
+## When to delete 
+
