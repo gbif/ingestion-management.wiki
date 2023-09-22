@@ -1,6 +1,6 @@
 This article will explain how to handle basic `occurrenceId` ingestion management issues. 
 
-## Assessing new occurrenceId issues  
+## Assessing new ingestion management issues  
 
 Most issues can be assessed by asking a few basic questions below. 
 
