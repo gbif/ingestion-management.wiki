@@ -46,5 +46,8 @@ If the publisher, wants to fix the problem, you can send them the article below,
 
 As a rule of thumb, if the publishers haven't responded to any messages in **2 months** 
 
+## Closing the issue
+
+When either the publisher hasn't responded 
 
 
