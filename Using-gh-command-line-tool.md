@@ -13,3 +13,9 @@ gh issue list --search "error no:assignee sort:created-asc"
 When your search is you have to escape the strings 
 
 gh issue list --search 'is:closed label:\"Country MEXICO\" -label:Contacted'
+
+
+```shell 
+gh issue list --search 'is:closed label:"Country MEXICO" -label:Contacted' | awk '{print $1}' | while read column; do     echo "Value in the second column: $column"
+done
+```
