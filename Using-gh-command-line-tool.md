@@ -1,7 +1,5 @@
 Sometimes it necessary to close or re-label a lot of issues in bulk. I found this can be done somewhat easily using the `gh` command line tool. 
 
-If you clone the ingestion-management repo to your local computer, it's possible to use the GitHub command line tool to work directly with issues. 
-
 ### Setup 
 
 You can install `gh` on Windows, but I am using it on [Windows WSL](). 
