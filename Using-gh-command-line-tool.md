@@ -1,6 +1,26 @@
-Sometimes it necessary to process or re-label a lot of issues in bulk. This can be done using the 
+Sometimes it necessary to close or re-label a lot of issues in bulk. I found this can be done somewhat easily using the `gh` command line tool. 
 
 If you clone the ingestion-management repo to your local computer, it's possible to use the GitHub command line tool to work directly with issues. 
+
+### Setup 
+
+You can install `gh` on Windows, but I am using it on [Windows WSL](). 
+
+How to install on Windows WSL. Probably will work for other systems. This worked for me, but you might have to look up something for your specific setup. 
+
+```shell
+sudo apt update
+sudo apt install gh
+```
+
+Also, for `gh` to work you have to clone the repo to your local machine. 
+
+```shell 
+gh repo clone gbif/ingestion-management
+cd ingestion-management
+```
+
+### Helpful `gh` commands 
 
 Here are some helpful commands for dealing with issues in bulk. 
 
