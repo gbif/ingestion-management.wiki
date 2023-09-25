@@ -39,9 +39,9 @@ Doing single command like above isn't very useful because it is easier to just u
 ```shell 
 gh issue list --search 'is:issue is:open label:"Country MEXICO" -label:"occurrenceID migrated" -label:"Contacted"' --limit 1000 |
 awk '{print $1}' |
-while read column; do 
-echo $column
-gh issue edit $column --add-label "Contacted,occurrenceID migrated"
-gh issue close $column
+while read issue; do 
+echo $issue
+gh issue edit $issue --add-label "Contacted,occurrenceID migrated"
+gh issue close $issue
 done
 ```
