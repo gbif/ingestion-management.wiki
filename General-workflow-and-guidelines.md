@@ -26,7 +26,7 @@ Next, you should turn off occurrence id checks for that dataset.
 
 [Instructions Here](https://github.com/gbif/ingestion-management/wiki/Turning-off-id-checks-for-a-dataset)
 
-**Where the occurrences in the dataset deleted?** 
+**Were the occurrences in the dataset deleted?** 
 
 The ingestion management id checker will also create issues for datasets when a publisher deletes are large amount of records. In these cases, it is still a good idea to email the publisher, but perhaps mention that occurrences look like they were deleted. 
 
