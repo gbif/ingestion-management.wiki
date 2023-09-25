@@ -37,7 +37,7 @@ gh issue close 123
 Doing single command like above isn't very useful because it is easier to just use the web interface. However, if you need to close a lot of issue or re-label them, `gh` becomes more useful. The code below will close all issue and re-label them according to the search. 
 
 ```shell 
-gh issue list --search 'is:issue is:open label:"Country MEXICO" -label:"occurrenceID migrated" -label:"Contacted"' --limit 1000 |
+gh issue list --search 'is:issue is:open label:"Country MEXICO" -label:"occurrenceID migrated" -label:"Contacted"' --limit 5000 |
 awk '{print $1}' |
 while read issue; do 
 echo $issue
