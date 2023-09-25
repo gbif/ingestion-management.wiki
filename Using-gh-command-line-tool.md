@@ -34,7 +34,7 @@ To close an issue you can use the issue number.
 gh issue close 123
 ```
 
-Doing single command like above isn't very useful because it is easier to just use the web interface. However, if you need to close a lot of issue or re-label them, `gh` becomes more useful. The code below will close all issue and re-label them according to the search. 
+Doing single command like above isn't very useful because it is easier to just use the web interface. However, if you need to close a lot of issue or re-label them, `gh` becomes more useful. The code below will close all issues and re-label them according to the search. 
 
 ```shell 
 gh issue list --search 'is:issue is:open label:"Country MEXICO" -label:"occurrenceID migrated" -label:"Contacted"' --limit 5000 |
