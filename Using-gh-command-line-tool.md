@@ -34,6 +34,12 @@ To close an issue you can use the issue number.
 gh issue close 123
 ```
 
+Assign yourself or someone else to an issue. 
+
+```shell
+gh issue assign 123 jhnwllr
+```
+
 Doing single command like above isn't very useful because it is easier to just use the web interface. However, if you need to close a lot of issue or re-label them, `gh` becomes more useful. The code below will close all issues and re-label them according to the search. 
 
 ```shell 
