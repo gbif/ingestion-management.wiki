@@ -6,6 +6,7 @@ This means that we want to gather statistics and numbers on the way those issues
 * **publisher changed back occurrenceIDs**: the publisher put their original identifiers back
 * **resumes ingestion with new occurrenceIDs**: we resumed the dataset ingestion without anything else changing
 * **Contacted**: the publishers were contacted
+* **occurrenceID - large change in record counts**: The issue was created because a large fluctuation in the number of occurrence records.
 
 See also: See the list here: https://github.com/gbif/ingestion-management/labels?q=occurrenceID
 
