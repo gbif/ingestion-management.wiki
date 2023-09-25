@@ -51,3 +51,10 @@ gh issue edit $issue --add-label "Contacted,occurrenceID migrated"
 gh issue close $issue
 done
 ```
+
+Get the `datasetKey` tag from an issue. 
+
+```shell 
+gh issue view 123 --json labels | jq '.labels[].name' | grep -P '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | grep -vE 'pub:|inst:'
+```
+
