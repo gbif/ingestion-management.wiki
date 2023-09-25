@@ -22,18 +22,26 @@ cd ingestion-management
 
 Here are some helpful commands for dealing with issues in bulk. 
 
-Get a list of issues according to a search 
+Get a list of issues according to a search. 
 
 ```shell
-gh issue list --search "error no:assignee sort:created-asc"
+gh issue list --search "is:closed label:"Country MEXICO"
 ```
 
-When your search is you have to escape the strings 
-
-gh issue list --search 'is:closed label:\"Country MEXICO\" -label:Contacted'
-
+To close an issue you can use the issue number. 
 
 ```shell 
-gh issue list --search 'is:closed label:"Country MEXICO" -label:Contacted' | awk '{print $1}' | while read column; do     echo "Value in the second column: $column"
+gh issue close 123
+```
+
+Doing single command like above isn't very useful because it is easier to just use the web interface. However, if you need to close a lot of issue or re-label them, `gh` becomes more useful. 
+
+```shell 
+gh issue list --search 'is:issue is:open label:"Country MEXICO" -label:"occurrenceID migrated" -label:"Contacted"' --limit 1000 |
+awk '{print $1}' |
+while read column; do 
+echo $column
+gh issue edit $column --add-label "Contacted,occurrenceID migrated"
+gh issue close $column
 done
 ```
