@@ -79,7 +79,6 @@ export GBIF_USER=""
 # Calculate the date two months ago
 current_date=$(date '+%Y-%m-%d')
 two_months_ago=$(date -d "$current_date -2 months" '+%Y-%m-%d')
-
 echo "Current date: $current_date"
 echo "Two months ago: $two_months_ago"
 
@@ -88,6 +87,7 @@ gh issue list --search "is:issue created:<$two_months_ago assignee:jhnwllr is:op
 awk '{print $1}' |
 while read issue; do 
 echo $issue
+# Extract datasetKey from issue 
 DATASET_KEY=$(
 gh issue view $issue --json labels | 
 jq '.labels[].name' | 
@@ -96,11 +96,15 @@ grep -vE 'pub:|inst:' |
 tr -d '"'
 )
 echo $DATASET_KEY
-echo "https://api.gbif.org/v1/pipelines/history/identifier/$DATASET_KEY/allow"
+# Allow failed ids via the API
 curl -i -X POST -u "$GBIF_USER:$GBIF_PWD" -H "Content-Type:application/json" -d '' "https://api.gbif.org/v1/pipelines/history/identifier/$DATASET_KEY/allow"
+# recrawl the dataset 
 curl -i -X POST -u "$GBIF_USER:$GBIF_PWD" "https://api.gbif.org/v1/dataset/$DATASET_KEY/crawl" -H 'accept: */*' -d ''
+# add label to issue 
 gh issue edit $issue --add-label "resumes ingestion with new occurrenceIDs"
+# add comment about script so people aren't confused
 gh issue comment $issue --body "This issue was closed with a script because it was older than two months, please re-open if you think this is incorrect."
+# finally close the issue 
 gh issue close $issue
 done
 ```
