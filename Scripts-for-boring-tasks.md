@@ -59,6 +59,7 @@ done
 **Extract the datasetKey from an issue**
 
 ```shell
+issue=$123
 DATASET_KEY=$(
 gh issue view $issue --json labels | 
 jq '.labels[].name' | 
