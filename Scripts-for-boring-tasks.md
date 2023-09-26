@@ -40,7 +40,7 @@ gh issue close 123
 gh issue assign 123 jhnwllr
 ```
 
-#### Useful bulk scripts 
+### Useful bulk scripts 
 
 Doing single command like above isn't very useful because it is easier to just use the web interface. However, if you need to close a lot of issue or re-label them, `gh` becomes more useful. 
 
