@@ -69,9 +69,41 @@ tr -d '"'
 )
 ```
 
-Get the `datasetKey` tag from an issue. 
+**Close all issues older than 2 months, allow failed ids, and recrawl**
 
 ```shell 
-gh issue view 123 --json labels | jq '.labels[].name' | grep -P '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | grep -vE 'pub:|inst:'
+# fill in your password and user  
+export GBIF_PWD=""
+export GBIF_USER=""
+
+# Calculate the date two months ago
+current_date=$(date '+%Y-%m-%d')
+two_months_ago=$(date -d "$current_date -2 months" '+%Y-%m-%d')
+
+echo "Current date: $current_date"
+echo "Two months ago: $two_months_ago"
+
+# run allowed failed identifiers and label issue 
+gh issue list --search "is:issue created:<$two_months_ago assignee:jhnwllr is:open label:contacted" --limit 1000 |
+awk '{print $1}' |
+while read issue; do 
+echo $issue
+DATASET_KEY=$(
+gh issue view $issue --json labels | 
+jq '.labels[].name' | 
+grep -P '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | 
+grep -vE 'pub:|inst:' | 
+tr -d '"'
+)
+echo $DATASET_KEY
+echo "https://api.gbif.org/v1/pipelines/history/identifier/$DATASET_KEY/allow"
+curl -i -X POST -u "$GBIF_USER:$GBIF_PWD" -H "Content-Type:application/json" -d '' "https://api.gbif.org/v1/pipelines/history/identifier/$DATASET_KEY/allow"
+curl -i -X POST -u "$GBIF_USER:$GBIF_PWD" "https://api.gbif.org/v1/dataset/$DATASET_KEY/crawl" -H 'accept: */*' -d ''
+gh issue edit $issue --add-label "resumes ingestion with new occurrenceIDs"
+gh issue comment $issue --body "This issue was closed with a script because it was older than two months, please re-open if you think this is incorrect."
+gh issue close $issue
+done
 ```
+
+
 
