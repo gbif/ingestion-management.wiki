@@ -109,5 +109,41 @@ gh issue close $issue
 done
 ```
 
+**Skip id checks for a datasets in a search** 
 
+```shell
+gh issue list --search 'is:issue is:closed label:"inst: f9df6cff-21d4-4d4b-8da4-eda454f5a086"' --limit 5000 |
+awk '{print $1}' |
+while read issue; do 
+echo $issue
+DATASET_KEY=$(
+# gh issue view $issue --json labels | 
+# jq '.labels[].name' | 
+# grep -P '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | 
+# grep -vE 'pub:|inst:' | 
+# tr -d '"'
+# )
+echo $DATASET_KEY
 
+# add labels that checks were disabled
+gh issue edit $issue --add-label "occurrenceID checks disabled"
+gh issue edit $issue --add-label "resumes ingestion with new occurrenceIDs"
+# add comment why you did it
+gh issue comment $issue --body "Id checks skipped because OBIS."
+
+# skip id checks 
+curl -i -X 'POST' -u "$GBIF_USER:$GBIF_PWD" \
+  "https://api.gbif.org/v1/dataset/$DATASET_KEY/machineTag" \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "namespace": "pipelines.gbif.org",
+  "name": "id_threshold_skip",
+  "value": "true"
+}'
+# recrawl 
+curl -i -X POST -u "$GBIF_USER:$GBIF_PWD" "https://api.gbif.org/v1/dataset/$DATASET_KEY/crawl" -H 'accept: */*' -d ''
+# close issue 
+gh issue close $issue
+done
+```
