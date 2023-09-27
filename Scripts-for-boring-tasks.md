@@ -117,12 +117,12 @@ awk '{print $1}' |
 while read issue; do 
 echo $issue
 DATASET_KEY=$(
-# gh issue view $issue --json labels | 
-# jq '.labels[].name' | 
-# grep -P '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | 
-# grep -vE 'pub:|inst:' | 
-# tr -d '"'
-# )
+gh issue view $issue --json labels | 
+jq '.labels[].name' | 
+grep -P '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | 
+grep -vE 'pub:|inst:' | 
+tr -d '"'
+)
 echo $DATASET_KEY
 
 # add labels that checks were disabled
