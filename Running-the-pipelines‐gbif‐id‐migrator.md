@@ -1,4 +1,4 @@
-Here is the general way to run `pipelines-gbif-id-migrator` after a publisher has given you the mappings between the old and new `occurrenceIds`. 
+Here is the general way to run `pipelines-gbif-id-migrator` after a publisher has given you the mappings between the old and new `occurrenceIds`. See also: https://github.com/gbif/pipelines/tree/8a0affed7bcfd0cc560e19fee1e1ed71f0d7299a/gbif/identifiers/diagnostics
 
 ## How to run 
 
