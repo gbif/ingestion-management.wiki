@@ -147,3 +147,29 @@ curl -i -X POST -u "$GBIF_USER:$GBIF_PWD" "https://api.gbif.org/v1/dataset/$DATA
 gh issue close $issue
 done
 ```
+**Migrate all ids in a search" 
+
+```
+gh issue list --search 'is:issue is:open label:"pub: bcbe7ef4-5cc8-4197-bccc-1e279fb498a7"' --limit 1000 |
+awk '{print $1}' |
+while read issue; do 
+echo $issue
+DATASET_KEY=$(
+gh issue view $issue --json labels | 
+jq '.labels[].name' | 
+grep -P '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | 
+grep -vE 'pub:|inst:' | 
+tr -d '"'
+)
+echo $DATASET_KEY
+
+# add labels that ids were migrated
+gh issue edit $issue --add-label "occurrenceID migrated"
+
+# recrawl 
+curl -i -X POST -u "$GBIF_USER:$GBIF_PWD" "https://api.gbif.org/v1/dataset/$DATASET_KEY/crawl" -H 'accept: */*' -d ''
+
+# close issue 
+gh issue close $issue
+done
+```
