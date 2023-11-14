@@ -25,6 +25,10 @@ Next you will need to copy all of the keys files on to remote.
 Remember the structure of the files should be `old_id,new_id` with no header. 
 
 ```shell
+# don't enter your password each time
+eval `ssh-agent -s`
+ssh-add
+
 # copy all files onto home/jwaller/
 for file in *; do
  echo "Processing file: $file" 
