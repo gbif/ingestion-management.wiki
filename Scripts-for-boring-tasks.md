@@ -147,7 +147,7 @@ curl -i -X POST -u "$GBIF_USER:$GBIF_PWD" "https://api.gbif.org/v1/dataset/$DATA
 gh issue close $issue
 done
 ```
-**Migrate all ids in a search" 
+**Migrate all ids in a search**
 
 ```
 gh issue list --search 'is:issue is:open label:"pub: bcbe7ef4-5cc8-4197-bccc-1e279fb498a7"' --limit 1000 |
