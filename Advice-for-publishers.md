@@ -26,7 +26,7 @@ If your id changed for a reason not listed above, then `gbifId` should not be ch
 
 If you send `helpdesk@gbif.org` the relationship between the old and new ids, we can re-map the current `gbifId` to your new `occurrenceId`. 
 
-The file should be a comma delimited file with no header giving the `old,new` relationship. 
+The file should be a **comma delimited** file with **no header** giving the `old,new` relationship. 
 
 ```
 old_id_1,new_id_1
