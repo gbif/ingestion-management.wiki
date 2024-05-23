@@ -47,6 +47,12 @@ Replace this dummy uuid **c340b172-9584-4bc5-988c-cff78ad77e53**, with uuid of t
 ./pipelines-gbif-id-migrator -f c340b172-9584-4bc5-988c-cff78ad77e53 -t c340b172-9584-4bc5-988c-cff78ad77e53 -p /home/jwaller/old_new_ids.csv
 ``` 
 
+If you are migrating occurrenceIDs between datasets, then the script should be `from` (`-f`) **old dataset UUID** `to` (`-t`) **new dataset UUID** 
+
+```shell 
+./pipelines-gbif-id-migrator -f af3bce08-0599-45a6-9bfc-08188bcd868e -t e5c5cad9-b987-4bb4-b07b-85488c5fdd80 -p /home/jwaller/old_new_ids.csv
+``` 
+
 Next, you should can recrawl the dataset. Replace the dummy uuid **c340b172-9584-4bc5-988c-cff78ad77e53**.
 
 ```shell
