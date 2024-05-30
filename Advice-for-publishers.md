@@ -29,13 +29,13 @@ If you send `helpdesk@gbif.org` the relationship between the old and new ids, we
 The file should be a **comma delimited** file with **no header** giving the `old,new` relationship. 
 
 ```
-old_id_1,new_id_1
-old_id_2,new_id_2
-old_id_3,new_id_3
-old_id_4,new_id_4
-old_id_5,new_id_5
-old_id_6,new_id_6
-old_id_7,new_id_7
+your_old_occurrenceId_1,your_new_occurrenceId_1
+your_old_occurrenceId_2,your_new_occurrenceId_2
+your_old_occurrenceId_3,your_new_occurrenceId_3
+your_old_occurrenceId_4,your_new_occurrenceId_4
+your_old_occurrenceId_5,your_new_occurrenceId_5
+your_old_occurrenceId_6,your_new_occurrenceId_6
+your_old_occurrenceId_7,your_new_occurrenceId_7
 ```
 
 The mappings of `old` -> `new` don't have to be in any particular order. It is also nice if you can name the file with the GBIF datasetKey uuid, but it's not necessary. 
