@@ -24,7 +24,7 @@ Examples of legitimate `occurrenceId` changes :
 
 If your id changed for a reason not listed above, then `gbifId` should not be changed. In these cases, the old and new id relationship should probably be preserved. This can be done by providing GBIF with the relationship between the old `occurrenceId` and new `occurrenceId`. 
 
-If you send `helpdesk@gbif.org` the relationship between the old and new ids, we can re-map the current `gbifId` to your new `occurrenceId`. 
+If you send **helpdesk@gbif.org** the relationship between the old and new ids, we can re-map the current `gbifId` to your new `occurrenceId`. 
 
 The file should be a **comma delimited** file with **no header** giving the `old,new` relationship. 
 
