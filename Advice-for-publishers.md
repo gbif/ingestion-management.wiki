@@ -16,10 +16,10 @@ These simple insertion and deletion events, lead GBIF to change the `gbifId` unn
 
 ### What should you do? 
 
-If you know that you changed your ids because of the occurrences were actually different, you can let us know, and we will ingest the dataset with the changes. 
+If you know that you changed your ids because of the occurrences are actually different, you can let us know, and we will ingest the dataset with the changes. 
 
 Examples of legitimate `occurrenceId` changes : 
-* The occurrences have changed.
+* The occurrences are totally different.
 * The dataset creates artificial occurrences through aggregation. 
 
 If your id changed for a reason not listed above, then `gbifId` should not be changed. In these cases, the old and new id relationship should probably be preserved. This can be done by providing GBIF with the relationship between the old `occurrenceId` and new `occurrenceId`. 
